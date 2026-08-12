@@ -1,0 +1,17 @@
+{
+  "name": "codelingo",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only apps/server/src/server.ts"
+  },
+  "dependencies": {
+    "axios": "^1.16.1",
+    "framer-motion": "^12.38.0",
+    "react-router-dom": "^7.15.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.14",
+    "tailwindcss": "^4.3.0"
+  }
+}

@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  password      String
+  xp            Int      @default(0)
+  level         Int      @default(1)
+  streak        Int      @default(0)
+  lastStudyDate DateTime?
+  createdAt     DateTime @default(now())
+
+  progress      ExerciseProgress[]
+}
+
+model Exercise {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  xpReward    Int
+  course String @default("logic")
+  createdAt   DateTime @default(now())
+
+  progress    ExerciseProgress[]
+}
+
+model ExerciseProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  exerciseId  String
+  completed   Boolean  @default(true)
+  completedAt DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id])
+  exercise    Exercise @relation(fields: [exerciseId], references: [id])
+
+  @@unique([userId, exerciseId])
+}
